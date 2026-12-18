@@ -1,0 +1,4 @@
+# One package name per line. Only these apps see the spoofed Build fields.
+# The HPE_EXPERIENCE feature is visible to all apps regardless of this list.
+# Example:
+# com.example.game
