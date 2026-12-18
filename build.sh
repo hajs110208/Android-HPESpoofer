@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds out/hpe_experience.zip (with Zygisk) and out/hpe_experience_nozygisk.zip.
+# Builds out/hpe_experience.zip (with Zygisk).
 # Needs clang, lld, python3, zip and a JDK (only for jni.h; set JAVA_HOME if it is not found).
 set -eu
 cd "$(dirname "$0")"
@@ -30,16 +30,3 @@ for pair in arm64-v8a:aarch64-linux-android29 armeabi-v7a:armv7a-linux-androidea
   rm out/libc.so
 done
 (cd module && zip -qr ../out/hpe_experience.zip .)
-
-# Variant without Zygisk: feature XML + shared library only.
-LITE=$(mktemp -d)
-cp -r module/. "$LITE"
-rm -rf "$LITE/zygisk" "$LITE/targets.txt" "$LITE/spoof.conf"
-sed -i 's/^description=.*/description=HPE_EXPERIENCE feature + app-inputmapping library (no Zygisk)/' "$LITE/module.prop"
-cat > "$LITE/customize.sh" <<'CUSTOM'
-set_perm "$MODPATH/system/etc/permissions/hpe_experience.xml" 0 0 0644 u:object_r:system_file:s0
-set_perm "$MODPATH/system/etc/permissions/app-inputmapping.xml" 0 0 0644 u:object_r:system_file:s0
-set_perm "$MODPATH/system/framework/app-inputmapping.jar" 0 0 0644 u:object_r:system_file:s0
-CUSTOM
-(cd "$LITE" && zip -qr "$OLDPWD/out/hpe_experience_nozygisk.zip" .)
-rm -rf "$LITE"
