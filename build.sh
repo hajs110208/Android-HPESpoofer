@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds out/hpe_experience.zip and out/hpe_experience_nospoof.zip (same, without model/manufacturer spoof).
+# Builds out/hpe_experience.zip and out/hpe_experience_nospoof.zip (same, without any Build spoof).
 # Needs clang, lld, python3, zip and a JDK (only for jni.h; set JAVA_HOME if it is not found).
 set -eu
 cd "$(dirname "$0")"
@@ -35,8 +35,8 @@ done
 # restore an older spoof.conf, or the spoof would come back on update.
 NOSPOOF=$(mktemp -d)
 cp -r module/. "$NOSPOOF"
-printf 'BRAND=google\n' > "$NOSPOOF/spoof.conf"
+printf '# nospoof build: no Build fields are changed. Add FIELD=value lines to spoof.\n' > "$NOSPOOF/spoof.conf"
 sed -i 's/for f in targets.txt spoof.conf; do/for f in targets.txt; do/' "$NOSPOOF/customize.sh"
-sed -i 's/^description=.*/description=HPE_EXPERIENCE feature + app-inputmapping library + Zygisk, without model and manufacturer spoof/' "$NOSPOOF/module.prop"
+sed -i 's/^description=.*/description=HPE_EXPERIENCE feature + app-inputmapping library + Zygisk, without Build spoof/' "$NOSPOOF/module.prop"
 (cd "$NOSPOOF" && zip -qr "$OLDPWD/out/hpe_experience_nospoof.zip" .)
 rm -rf "$NOSPOOF"
