@@ -1,3 +1,9 @@
+## [1.1.0-dev.2](https://github.com/hajs110208/Android-HPESpoofer/compare/v1.1.0-dev.1...v1.1.0-dev.2) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* remove brand spoof from nospoof build ([9624319](https://github.com/hajs110208/Android-HPESpoofer/commit/96243194ae2ecc6c87465a1f35c9df25f9a2a4f1))
+
 ## [1.1.0-dev.1](https://github.com/hajs110208/Android-HPESpoofer/compare/v1.0.0...v1.1.0-dev.1) (2026-12-19)
 
 ### ✨ New Features
