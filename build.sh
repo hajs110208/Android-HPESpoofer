@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds out/hpe_experience.zip (with Zygisk).
+# Builds out/hpe_experience.zip and out/hpe_experience_nospoof.zip (same, without model/manufacturer spoof).
 # Needs clang, lld, python3, zip and a JDK (only for jni.h; set JAVA_HOME if it is not found).
 set -eu
 cd "$(dirname "$0")"
@@ -30,3 +30,13 @@ for pair in arm64-v8a:aarch64-linux-android29 armeabi-v7a:armv7a-linux-androidea
   rm out/libc.so
 done
 (cd module && zip -qr ../out/hpe_experience.zip .)
+
+# Variant that leaves model and manufacturer alone. Same files otherwise; the installer must not
+# restore an older spoof.conf, or the spoof would come back on update.
+NOSPOOF=$(mktemp -d)
+cp -r module/. "$NOSPOOF"
+printf 'BRAND=google\n' > "$NOSPOOF/spoof.conf"
+sed -i 's/for f in targets.txt spoof.conf; do/for f in targets.txt; do/' "$NOSPOOF/customize.sh"
+sed -i 's/^description=.*/description=HPE_EXPERIENCE feature + app-inputmapping library + Zygisk, without model and manufacturer spoof/' "$NOSPOOF/module.prop"
+(cd "$NOSPOOF" && zip -qr "$OLDPWD/out/hpe_experience_nospoof.zip" .)
+rm -rf "$NOSPOOF"

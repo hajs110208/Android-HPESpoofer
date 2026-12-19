@@ -1,6 +1,6 @@
 #!/bin/sh
 # Called by semantic-release (prepare step): ./build_release.sh <version>, e.g. 1.0.0-dev.1
-# Stamps module.prop, builds the zip and names it after the release.
+# Stamps module.prop, builds the zips and names it after the release.
 set -eu
 VERSION=$1
 cd "$(dirname "$0")/../.."
@@ -14,3 +14,4 @@ code=$((major * 1000000 + minor * 10000 + patch * 100 + n))
 sed -i "s/^version=.*/version=v$VERSION/; s/^versionCode=.*/versionCode=$code/" module/module.prop
 ./build.sh
 mv out/hpe_experience.zip "out/HPESpoofer-v$VERSION.zip"
+mv out/hpe_experience_nospoof.zip "out/HPESpoofer-v$VERSION-nospoof.zip"
