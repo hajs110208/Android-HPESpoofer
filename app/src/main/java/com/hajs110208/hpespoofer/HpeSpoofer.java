@@ -3,6 +3,8 @@ package com.hajs110208.hpespoofer;
 import android.content.pm.FeatureInfo;
 import android.os.Build;
 
+import dalvik.system.PathClassLoader;
+
 import java.io.File;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -133,23 +135,41 @@ public class HpeSpoofer implements IXposedHookZygoteInit, IXposedHookLoadPackage
     // ---- app-inputmapping shared library -----------------------------------------------------
 
     /**
-     * The Magisk module shipped app-inputmapping as a system shared library. Here the same
-     * classes live in this APK, and are added to the app's class loader when the system does
-     * not already provide them.
+     * The Magisk module shipped app-inputmapping as a system shared library, which Android puts
+     * in a parent class loader, so it wins over any copy of those classes inside the app. Do the
+     * same here: when the system does not provide the library, put a loader with this APK's
+     * copy between the app loader and its parent.
      */
     private static void injectInputMapping(ClassLoader cl) {
-        try {
-            cl.loadClass(INPUT_MAPPING_CLASS);
-            return; // already provided by the system, or already injected
-        } catch (ClassNotFoundException ignored) {
-            // fall through and inject
+        ClassLoader parent = cl.getParent();
+        if (parent instanceof ShimLoader) return; // already done in this process
+        if (parent != null) {
+            try {
+                parent.loadClass(INPUT_MAPPING_CLASS);
+                XposedBridge.log(TAG + "input mapping is provided by the system");
+                return;
+            } catch (ClassNotFoundException ignored) {
+                // not provided, install ours
+            }
         }
 
         String apk = findModulePath();
         if (apk == null) {
-            XposedBridge.log(TAG + "module APK path unknown, input mapping not injected");
+            XposedBridge.log(TAG + "module APK path unknown, input mapping not installed");
             return;
         }
+
+        try {
+            ClassLoader shim = new ShimLoader(parent, new PathClassLoader(apk, (ClassLoader) null));
+            XposedHelpers.setObjectField(cl, "parent", shim);
+            XposedBridge.log(TAG + "input mapping installed as a parent loader, resolves from "
+                    + cl.loadClass(INPUT_MAPPING_CLASS).getClassLoader());
+            return;
+        } catch (Throwable t) {
+            XposedBridge.log(TAG + "parent loader failed, appending dex instead: " + t);
+        }
+
+        // Fallback: append to the app's own dex list. A copy of the classes inside the app wins.
         Object pathList = XposedHelpers.getObjectField(cl, "pathList");
         try {
             XposedHelpers.callMethod(pathList, "addDexPath",
