@@ -5,8 +5,10 @@
       "name": "dev",
       "prerelease": true
     },
+    {
       "name": "xposed",
       "prerelease": true
+    }
   ],
   "plugins": [
     [
