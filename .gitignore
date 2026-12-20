@@ -1,6 +1,9 @@
 node_modules/
 out/
-module/zygisk/
-module/system/framework/*.jar
-stub/jni.h
-stub/jni_md.h
+.gradle/
+build/
+local.properties
+*.jks
+*.keystore
+.idea/
+*.iml

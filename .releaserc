@@ -45,7 +45,7 @@
       {
         "assets": [
           "CHANGELOG.md",
-          "module/module.prop"
+          "version.properties"
         ],
         "message": "chore: Release v${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
       }
@@ -55,7 +55,7 @@
       {
         "assets": [
           {
-            "path": "out/HPESpoofer-*.zip"
+            "path": "out/HPESpoofer-*.apk"
           }
         ],
         "successComment": false

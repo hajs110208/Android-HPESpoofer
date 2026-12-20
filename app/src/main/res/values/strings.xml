@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Google Play Games for PC Spoofer</string>
+    <string name="xposed_description">HPE_EXPERIENCE 활성화</string>
+
+    <string name="intro">LSPosed에서 이 모듈을 켜고, 적용할 앱을 범위(scope)에 추가한 뒤 앱을 강제 종료하고 다시 실행하세요.\n\n범위에 들어간 모든 앱에서 HPE_EXPERIENCE 기능과 app-inputmapping 라이브러리가 보이고, 아래 타겟 목록의 앱에서만 Build 값이 바뀝니다.</string>
+    <string name="targets_label">타겟 패키지 (한 줄에 하나, 이 앱들에만 Build 스푸핑 적용)</string>
+    <string name="spoof_label">Build 필드 (FIELD=값, android.os.Build의 String 필드)</string>
+    <string name="save">저장</string>
+    <string name="reset">기본값으로 되돌리기</string>
+    <string name="saved">저장했습니다. 타겟 앱을 강제 종료한 뒤 다시 실행하세요.</string>
+    <string name="saved_private">저장했지만 LSPosed에서 모듈이 활성화되지 않아 앱이 설정을 읽지 못할 수 있습니다.</string>
+</resources>

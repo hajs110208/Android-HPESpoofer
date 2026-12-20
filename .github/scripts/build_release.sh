@@ -1,6 +1,6 @@
 #!/bin/sh
 # Called by semantic-release (prepare step): ./build_release.sh <version>, e.g. 1.0.0-dev.1
-# Stamps module.prop, builds the zip and names it after the release.
+# Stamps version.properties, builds the APK and names it after the release.
 set -eu
 VERSION=$1
 cd "$(dirname "$0")/../.."
@@ -11,6 +11,10 @@ major=${core%%.*}; rest=${core#*.}; minor=${rest%%.*}; patch=${rest#*.}
 if [ "$core" = "$VERSION" ]; then n=99; else n=${VERSION##*.}; fi
 code=$((major * 1000000 + minor * 10000 + patch * 100 + n))
 
-sed -i "s/^version=.*/version=v$VERSION/; s/^versionCode=.*/versionCode=$code/" module/module.prop
-./build.sh
-mv out/hpe_experience.zip "out/HPESpoofer-v$VERSION.zip"
+printf 'versionName=%s\nversionCode=%s\n' "$VERSION" "$code" > version.properties
+
+./gradlew --no-daemon --console=plain assembleRelease
+
+rm -rf out
+mkdir -p out
+cp app/build/outputs/apk/release/app-release.apk "out/HPESpoofer-v$VERSION.apk"

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Apps LSPosed suggests as the module scope. -->
+    <string-array name="xposed_scope">
+        <item>com.epidgames.trickcalrevive</item>
+    </string-array>
+</resources>

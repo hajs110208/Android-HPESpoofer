@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Stamped by .github/scripts/build_release.sh on release.
+def versionProps = new Properties()
+rootProject.file('version.properties').withInputStream { versionProps.load(it) }
+
+// Release signing comes from the environment (CI secrets). Without it the APK is
+// signed with the debug key, which is fine for local builds.
+def keystoreFile = System.getenv('SIGNING_KEYSTORE_FILE')
+
+android {
+    namespace 'com.hajs110208.hpespoofer'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.hajs110208.hpespoofer'
+        minSdk 29
+        targetSdk 35
+        versionCode versionProps.getProperty('versionCode').toInteger()
+        versionName versionProps.getProperty('versionName')
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreFile) {
+                storeFile file(keystoreFile)
+                storePassword System.getenv('SIGNING_STORE_PASSWORD')
+                keyAlias System.getenv('SIGNING_KEY_ALIAS')
+                keyPassword System.getenv('SIGNING_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // The shim classes in com.google.android.libraries.play.hpe must keep their names.
+            minifyEnabled false
+            signingConfig keystoreFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    compileOnly 'de.robv.android.xposed:api:82'
+}
