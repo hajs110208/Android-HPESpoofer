@@ -1,3 +1,10 @@
+## [1.1.0-xposed.1](https://github.com/hajs110208/Android-HPESpoofer/compare/v1.0.0...v1.1.0-xposed.1) (2026-12-20)
+
+### ✨ New Features
+
+* switch from a Magisk/Zygisk module to an Xposed module ([af7e131](https://github.com/hajs110208/Android-HPESpoofer/commit/af7e131e922b460b115d0e2262437c3b96434f51))
+* 클로드가 생성한 readme 검토 후 수정 ([ce237e8](https://github.com/hajs110208/Android-HPESpoofer/commit/ce237e8447d1171950d496b51525459723c5f546))
+
 ## 1.0.0 (2026-12-18)
 
 ### ✨ New Features
