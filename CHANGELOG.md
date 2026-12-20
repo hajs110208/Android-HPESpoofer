@@ -1,3 +1,16 @@
+## [1.2.0-xposed.1](https://github.com/hajs110208/Android-HPESpoofer/compare/v1.1.0...v1.2.0-xposed.1) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* load app-inputmapping from a parent class loader ([1d97cf5](https://github.com/hajs110208/Android-HPESpoofer/commit/1d97cf54959d2e637d1d3abebe071283d135b28c))
+
+### ✨ New Features
+
+* remove ahh stuff ([f9a30c1](https://github.com/hajs110208/Android-HPESpoofer/commit/f9a30c1a87f7459abdc955752bbe58ab440f7295))
+* switch from a Magisk/Zygisk module to an Xposed module ([af7e131](https://github.com/hajs110208/Android-HPESpoofer/commit/af7e131e922b460b115d0e2262437c3b96434f51))
+* sync main into xposed ([631bbee](https://github.com/hajs110208/Android-HPESpoofer/commit/631bbee7c1ff0a44d4c2d6e77c99ceae73cd73a2))
+* 클로드가 생성한 readme 검토 후 수정 ([ce237e8](https://github.com/hajs110208/Android-HPESpoofer/commit/ce237e8447d1171950d496b51525459723c5f546))
+
 ## [1.1.0-xposed.1](https://github.com/hajs110208/Android-HPESpoofer/compare/v1.0.0...v1.1.0-xposed.1) (2026-12-20)
 
 ### ✨ New Features
